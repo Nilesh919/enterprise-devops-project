@@ -2,13 +2,18 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+
+        stage('Checkout') {
             steps {
-                echo 'Pipeline is working successfully!'
+                checkout scm
+                echo 'Source code checked out successfully.'
             }
         }
-    stage('Build Docker Image') {
+
+        stage('Build Docker Image') {
             steps {
                 sh 'docker build -t enterprise-devops-project:v1 .'
+            }
+        }
     }
 }
